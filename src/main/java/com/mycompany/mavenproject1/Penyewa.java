@@ -8,14 +8,23 @@ import java.io.Serializable;
 
 public class Penyewa implements Serializable {
     private static final long serialVersionUID = 1L;
-    private String idPenyewa;
-    private String nama;
 
-    public Penyewa(String idPenyewa, String nama) {
+    private String idPenyewa;
+    private String namaPenyewa;
+    private String email;
+
+    // Constructor lama tetap dipertahankan (Overloading)
+    public Penyewa(String idPenyewa, String namaPenyewa) {
+        this(idPenyewa, namaPenyewa, "-");
+    }
+
+    public Penyewa(String idPenyewa, String namaPenyewa, String email) {
         this.idPenyewa = idPenyewa;
-        this.nama = nama;
+        this.namaPenyewa = namaPenyewa;
+        this.email = email;
     }
 
     public String getIdPenyewa() { return idPenyewa; }
-    public String getNama() { return nama; }
+    public String getNamaPenyewa() { return namaPenyewa; }
+    public String getEmail() { return (email == null || email.isBlank()) ? "-" : email; }
 }

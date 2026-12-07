@@ -1,22 +1,25 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.mavenproject1;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public abstract class RuangKerja implements Serializable {
     private static final long serialVersionUID = 1L;
-    private String namaRuangan;
-    private String kodeRuang;
-    private double hargaSewaPerJam;
+
+    protected String namaRuangan;
+    protected String kodeRuang;
+    protected double hargaSewaPerJam;
+
+    protected String kategori = "Reguler";
+    protected LocalDate tanggalTerdaftar;
+    protected String fasilitasTambahan = "-";
+    protected boolean tersedia = true;
 
     public static int totalRuanganDibuat = 0;
 
     public RuangKerja(String namaRuangan, String kodeRuang, double hargaSewaPerJam) throws Exception {
         if (hargaSewaPerJam <= 0) {
-            throw new Exception("Harga sewa per jam harus lebih besar dari 0!");
+            throw new IllegalArgumentException("Harga sewa per jam harus lebih dari 0!");
         }
         this.namaRuangan = namaRuangan;
         this.kodeRuang = kodeRuang;
@@ -25,36 +28,44 @@ public abstract class RuangKerja implements Serializable {
     }
 
     public String getNamaRuangan() { return this.namaRuangan; }
-    public void setNamaRuangan(String namaRuangan) { this.namaRuangan = namaRuangan; }
     public String getKodeRuang() { return this.kodeRuang; }
-    public void setKodeRuang(String kodeRuang) { this.kodeRuang = kodeRuang; }
     public double getHargaSewaPerJam() { return this.hargaSewaPerJam; }
 
-    public void setHargaSewaPerJam(double hargaSewaPerJam) {
-        if (hargaSewaPerJam > 0) {
-            this.hargaSewaPerJam = hargaSewaPerJam;
-        } else {
-            System.out.println("[PERINGATAN] Harga sewa per jam harus lebih besar dari 0!");
-        }
+    public String getKategori() { return (kategori == null) ? "Reguler" : kategori; }
+    public void setKategori(String kategori) { this.kategori = kategori; }
+
+    public LocalDate getTanggalTerdaftar() { return tanggalTerdaftar; }
+    public void setTanggalTerdaftar(LocalDate tanggalTerdaftar) { this.tanggalTerdaftar = tanggalTerdaftar; }
+
+    public String getFasilitasTambahan() {
+        return (fasilitasTambahan == null || fasilitasTambahan.isBlank()) ? "-" : fasilitasTambahan;
     }
+    public void setFasilitasTambahan(String fasilitasTambahan) { this.fasilitasTambahan = fasilitasTambahan; }
+
+    public boolean isTersedia() { return tersedia; }
+    public void setTersedia(boolean tersedia) { this.tersedia = tersedia; }
 
     public void tampilkanInfo() {
-        System.out.printf("Kode: %-6s | Nama: %-22s | Harga/Jam: Rp%.2f", 
-                          this.kodeRuang, this.namaRuangan, this.hargaSewaPerJam);
+        System.out.printf("Ruang: %-20s | Kode: %-8s | Tarif: Rp%.0f/jam%n",
+                          this.namaRuangan, this.kodeRuang, this.hargaSewaPerJam);
     }
 
-    public void aturanPenggunaan() {
-        System.out.println("-> Aturan Umum: Dilarang merokok dan wajib menjaga kebersihan ruangan.");
-    }
-
-    public void simulasiAturan() {
-        System.out.println("-> [Simulasi Aturan Umum]: Seluruh pengguna wajib mematuhi jam operasional WorkHub.");
-    }
-
-    public abstract void hitungDendaKeterlambatan();
-    
     public String getInfoTeks() {
         return String.format("[%s] %s | Tarif: Rp%.0f/jam",
                              this.kodeRuang, this.namaRuangan, this.hargaSewaPerJam);
     }
+
+    public String getDetailLengkap() {
+        String tgl = (tanggalTerdaftar != null) ? tanggalTerdaftar.toString() : "-";
+        String status = tersedia ? "Tersedia untuk disewa" : "Tidak tersedia / Maintenance";
+        return getInfoTeks()
+                + "\nKategori          : " + getKategori()
+                + "\nTanggal Terdaftar : " + tgl
+                + "\nStatus            : " + status
+                + "\nFasilitas/Catatan : " + getFasilitasTambahan();
+    }
+
+    public abstract void aturanPenggunaan();
+    public abstract void simulasiAturan();
+    public abstract void hitungDendaKeterlambatan();
 }
