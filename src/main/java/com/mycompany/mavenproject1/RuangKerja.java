@@ -52,4 +52,9 @@ public abstract class RuangKerja implements Serializable {
     }
 
     public abstract void hitungDendaKeterlambatan();
+    
+    public String getInfoTeks() {
+        return String.format("[%s] %s | Tarif: Rp%.0f/jam",
+                             this.kodeRuang, this.namaRuangan, this.hargaSewaPerJam);
+    }
 }

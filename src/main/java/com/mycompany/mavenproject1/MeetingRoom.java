@@ -57,4 +57,10 @@ public class MeetingRoom extends RuangKerja implements DapatDisewa {
     public void prosesPenyewaanFisik() {
         System.out.println("-> [PROSES SEWA] Pengguna melakukan verifikasi booking CLI & aktivasi proyektor di kasir.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Meeting Room]   %s (%s) | Rp%.0f/jam | Kapasitas %d Org",
+                             getNamaRuangan(), getKodeRuang(), getHargaSewaPerJam(), this.kapasitasProyektor);
+    }
 }

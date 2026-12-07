@@ -60,4 +60,10 @@ public class PrivateOffice extends RuangKerja implements DapatDisewa, DapatDinil
     public void beriRating(int bintang) {
         System.out.println("-> [ULASAN SEWA] Private Office ini mendapat rating " + bintang + "/5 Bintang dari tenant.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Private Office] %s (%s) | Rp%.0f/jam | %d Meja",
+                             getNamaRuangan(), getKodeRuang(), getHargaSewaPerJam(), this.jumlahMeja);
+    }
 }

@@ -137,4 +137,44 @@ public class WorkHub {
     public Penyewa getPenyewa(String id) { return dataPenyewa.get(id); }
     public RuangKerja getRuanganInt(int index) { return daftarRuangan.get(index); }
     public int getJumlahRuangan() { return daftarRuangan.size(); }
+    
+    public String getNamaWorkHub() {
+        return this.namaWorkHub;
+    }
+
+    public int getJumlahPenyewa() {
+        return this.dataPenyewa.size();
+    }
+
+    public String getSemuaRuanganTeks() {
+        if (daftarRuangan.isEmpty()) {
+            return "Belum ada ruangan kerja yang tersimpan di sistem.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarRuangan.size(); i++) {
+            sb.append(i + 1).append(". ")
+              .append(daftarRuangan.get(i).getInfoTeks())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariRuanganLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaRuanganTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        for (RuangKerja r : daftarRuangan) {
+            if (r.getNamaRuangan().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+                sb.append(nomor++).append(". ")
+                  .append(r.getInfoTeks())
+                  .append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada ruangan yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
 }

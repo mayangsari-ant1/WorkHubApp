@@ -50,4 +50,11 @@ public class EventSpace extends RuangKerja implements DapatDinilai {
     public void beriRating(int bintang) {
         System.out.println("-> [ULASAN EVENT] Event Space ini mendapat rating " + bintang + "/5 Bintang dari penyelenggara.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+        String sound = this.adaSoundSystem ? "Ada Sound System" : "Tanpa Sound System";
+        return String.format("[Event Space]    %s (%s) | Rp%.0f/jam | %s",
+                             getNamaRuangan(), getKodeRuang(), getHargaSewaPerJam(), sound);
+    }
 }
